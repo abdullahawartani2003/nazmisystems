@@ -1,0 +1,132 @@
+#footer {
+  background: #0A0A0A;
+  padding: 64px 80px 32px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 48px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 18px;
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+.footer-logo svg {
+  width: 24px;
+  height: 24px;
+}
+
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-tagline {
+  color: var(--text-subtle);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.footer-links a {
+  color: var(--text-subtle);
+  text-decoration: none;
+  font-size: 14px;
+  font-family: var(--font-body);
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--text-primary);
+}
+
+.footer-contact {
+  display: flex;
+  gap: 48px;
+  justify-content: center;
+  margin-bottom: 48px;
+  color: var(--text-subtle);
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-contact a {
+  color: var(--text-subtle);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.footer-contact a:hover {
+  color: var(--text-primary);
+}
+
+.footer-social {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.footer-social a {
+  color: var(--text-subtle);
+  transition: color var(--transition);
+  display: flex;
+  align-items: center;
+}
+
+.footer-social a:hover {
+  color: var(--accent-blue);
+}
+
+.footer-social svg {
+  width: 24px;
+  height: 24px;
+}
+
+.footer-copy {
+  text-align: center;
+  color: var(--text-subtle);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+@media (max-width: 768px) {
+  #footer {
+    padding: 48px 24px 24px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-contact {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+}

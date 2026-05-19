@@ -1,0 +1,752 @@
+/* ============================================================
+   CAREERS HERO
+   ============================================================ */
+#careers-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: var(--bg-primary);
+  padding: 120px 24px 100px;
+}
+
+#hero-dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.careers-hero-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: 700px;
+  height: 480px;
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.13) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.careers-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.careers-eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
+}
+
+.careers-hero-h1 {
+  font-family: var(--font-display);
+  font-size: 80px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.1;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+}
+
+.careers-hero-h1 .line-white {
+  color: var(--text-primary);
+  display: block;
+}
+
+.careers-hero-h1 .line-blue {
+  color: var(--accent-blue);
+  display: block;
+}
+
+.careers-hero-sub {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text-subtle);
+  line-height: 1.8;
+  max-width: 640px;
+  margin: 0 auto 20px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
+}
+
+.careers-hero-tagline {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-style: italic;
+  color: var(--accent-blue);
+  margin-bottom: 44px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s;
+}
+
+.careers-hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s;
+}
+
+#careers-hero.loaded .careers-eyebrow,
+#careers-hero.loaded .careers-hero-h1,
+#careers-hero.loaded .careers-hero-sub,
+#careers-hero.loaded .careers-hero-tagline,
+#careers-hero.loaded .careers-hero-buttons {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  animation: careers-bounce 2.2s ease-in-out infinite;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.9s;
+}
+
+#careers-hero.loaded .scroll-indicator {
+  opacity: 1;
+}
+
+.scroll-indicator-line {
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, rgba(56, 189, 248, 0.6), transparent);
+}
+
+.scroll-indicator svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-blue);
+}
+
+@keyframes careers-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(9px); }
+}
+
+/* ============================================================
+   SHARED SECTION HEADER ELEMENTS
+   ============================================================ */
+.c-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.c-heading {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.c-body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-subtle);
+  line-height: 1.85;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.c-rule {
+  width: 72px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+  margin: 24px auto 64px;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+  border: none;
+}
+
+/* ============================================================
+   WHY WORK WITH US
+   ============================================================ */
+#why-work {
+  padding: 120px 80px;
+  background: var(--bg-primary);
+}
+
+.why-work-header {
+  margin-bottom: 0;
+}
+
+.why-work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.benefit-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.benefit-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 8px 32px rgba(56, 189, 248, 0.1);
+}
+
+.benefit-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: transform var(--transition);
+}
+
+.benefit-card:hover .benefit-icon-wrap {
+  transform: scale(1.12);
+}
+
+.benefit-icon-wrap svg {
+  width: 24px;
+  height: 24px;
+  color: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+.benefit-title {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.benefit-tagline {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-subtle);
+  line-height: 1.65;
+}
+
+/* ============================================================
+   OPEN POSITIONS
+   ============================================================ */
+#open-positions {
+  padding: 120px 80px;
+  background: #0D0D0D;
+}
+
+.positions-list {
+  max-width: 900px;
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+}
+
+.position-row {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.position-row-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 16px;
+  transition: padding-left var(--transition), background var(--transition);
+}
+
+.position-row:hover .position-row-header {
+  padding-left: 24px;
+  background: rgba(56, 189, 248, 0.04);
+}
+
+.position-row.open .position-row-header {
+  background: rgba(56, 189, 248, 0.05);
+}
+
+.position-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.09);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.position-row:hover .position-badge,
+.position-row.open .position-badge {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.position-badge svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-blue);
+}
+
+.position-title {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color var(--transition);
+}
+
+.position-row:hover .position-title,
+.position-row.open .position-title {
+  color: #fff;
+}
+
+.position-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.position-apply-hint {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--accent-blue);
+  opacity: 0;
+  transition: opacity var(--transition);
+  white-space: nowrap;
+}
+
+.position-row:hover .position-apply-hint,
+.position-row.open .position-apply-hint {
+  opacity: 1;
+}
+
+.position-toggle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.09);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease, background var(--transition), border-color var(--transition);
+  flex-shrink: 0;
+}
+
+.position-row.open .position-toggle {
+  transform: rotate(45deg);
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.position-toggle svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+.position-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.42s ease;
+}
+
+.position-row.open .position-body {
+  max-height: 420px;
+}
+
+.position-body-inner {
+  padding: 4px 16px 36px 84px;
+}
+
+.position-desc {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-subtle);
+  line-height: 1.85;
+  margin-bottom: 24px;
+}
+
+/* ============================================================
+   INTERNSHIPS
+   ============================================================ */
+#internships {
+  padding: 120px 80px;
+  background: var(--bg-primary);
+}
+
+.internship-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.internship-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.internship-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 8px 28px rgba(56, 189, 248, 0.09);
+}
+
+.internship-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  transition: transform var(--transition);
+}
+
+.internship-card:hover .internship-icon-wrap {
+  transform: scale(1.1);
+}
+
+.internship-icon-wrap svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent-blue);
+}
+
+.internship-area {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  line-height: 1.35;
+}
+
+.internship-skills {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.internship-skills li {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-subtle);
+  line-height: 2.1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.internship-skills li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   APPLICATION CTA
+   ============================================================ */
+#apply-cta {
+  position: relative;
+  padding: 120px 80px;
+  background: #0A0A0A;
+  overflow: hidden;
+  text-align: center;
+}
+
+.apply-cta-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 560px;
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.1) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#apply-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.apply-cta-content {
+  position: relative;
+  z-index: 2;
+}
+
+.apply-cta-heading {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.apply-cta-sub {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text-subtle);
+  line-height: 1.85;
+  max-width: 620px;
+  margin: 0 auto 60px;
+}
+
+.apply-cards {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.apply-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 36px;
+  width: 300px;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  text-align: center;
+}
+
+.apply-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 8px 32px rgba(56, 189, 248, 0.1);
+}
+
+.apply-card-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter var(--transition);
+}
+
+.apply-card:hover .apply-card-icon {
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.55));
+}
+
+.apply-card-icon svg {
+  width: 40px;
+  height: 40px;
+  color: var(--accent-blue);
+}
+
+.apply-card-title {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.apply-card-email {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--accent-blue);
+  text-decoration: none;
+  display: block;
+  transition: filter var(--transition);
+}
+
+.apply-card-email:hover {
+  filter: brightness(1.2);
+  text-decoration: underline;
+}
+
+.apply-card-desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-subtle);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+/* ============================================================
+   MINI CTA
+   ============================================================ */
+#mini-cta {
+  padding: 80px 24px;
+  text-align: center;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border);
+}
+
+.mini-cta-heading {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.mini-cta-tagline {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-subtle);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1200px) {
+  .internship-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .why-work-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .internship-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #why-work,
+  #open-positions,
+  #internships,
+  #apply-cta {
+    padding: 88px 40px;
+  }
+
+  .careers-hero-h1 {
+    font-size: 58px;
+  }
+
+  .c-heading {
+    font-size: 40px;
+  }
+
+  .apply-cta-heading {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .careers-hero-h1 {
+    font-size: 40px;
+  }
+
+  .c-heading {
+    font-size: 34px;
+  }
+
+  .apply-cta-heading {
+    font-size: 34px;
+  }
+
+  #why-work,
+  #open-positions,
+  #internships,
+  #apply-cta {
+    padding: 72px 24px;
+  }
+
+  .why-work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .internship-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .apply-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .apply-card {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .position-body-inner {
+    padding: 4px 16px 28px;
+  }
+
+  .position-title {
+    font-size: 16px;
+  }
+
+  .position-apply-hint {
+    display: none;
+  }
+
+  .mini-cta-heading {
+    font-size: 28px;
+  }
+}
